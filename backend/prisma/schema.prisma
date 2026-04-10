@@ -1,0 +1,81 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Enumeraciones
+enum TipoServicio {
+  HOTEL
+  RESTAURANTE
+  HOSPITAL
+  GASOLINA
+  COLEGIO
+  UNIVERSIDAD
+}
+
+enum TipoTurismo {
+  CULTURA
+  NATURAL
+  HISTORICO
+}
+
+enum Departamento {
+  LA_PAZ
+  COCHABAMBA
+  SANTA_CRUZ
+  ORURO
+  POTOSI
+  TARIJA
+  CHUQUISACA
+  BENI
+  PANDO
+}
+
+// Modelos de tablas de base de datos
+model Lugares_turisticos {
+  id_lugar_turistico      String @id @default(uuid())
+  nombre                  String
+  departamento            Departamento
+  tipo                    TipoTurismo
+  geom                    Unsupported("geometry")
+
+  servicios               Servicios[]
+  rutas                   Rutas[]
+
+  createdAt               DateTime @default(now())
+}
+
+model Servicios {
+  id_servicio             String @id @default(uuid())
+  id_lugar_turistico      String
+  nombre                  String
+  tipo                    TipoServicio
+  geom                    Unsupported("geometry")
+
+  lugar_turistico         Lugares_turisticos @relation(fields: [id_lugar_turistico], references: [id_lugar_turistico], onDelete: Cascade)
+
+  createdAt               DateTime @default(now())
+}
+
+model Rutas {
+  id_ruta                 String @id @default(uuid())
+  id_lugar_turistico      String
+  origen                  String
+  destino                 String
+  distancia_km            String
+  distancia_min           String
+  geom                    Unsupported("geometry")
+
+  lugar_turistico         Lugares_turisticos @relation(fields: [id_lugar_turistico], references: [id_lugar_turistico], onDelete: Cascade)
+
+  createdAt               DateTime @default(now())
+}
+

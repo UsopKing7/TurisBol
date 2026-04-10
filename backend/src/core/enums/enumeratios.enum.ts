@@ -1,0 +1,24 @@
+export enum EnumTipoServicio {
+  HOTEL = 'HOTEL',
+  RESTAURANTE = 'RESTAURANTE',
+  HOSPITAL = 'HOSPITAL',
+  GASOLINA = 'GASOLINA'
+}
+
+export enum EnumTipoTurismo {
+  CULTURA = 'CULTURA',
+  NATURAL = 'NATURAL',
+  HISTORICO = 'HISTORICO'
+}
+
+export enum EnumDepartamento {
+  LA_PAZ = 'LA_PAZ',
+  COCHABAMBA = 'COCHABAMBA',
+  SANTA_CRUZ = 'SANTA_CRUZ',
+  ORURO = 'ORURO',
+  POTOSI = 'POTOSI',
+  TARIJA = 'TARIJA',
+  CHUQUISACA = 'CHUQUISACA',
+  BENI = 'BENI',
+  PANDO = 'PANDO'
+}
